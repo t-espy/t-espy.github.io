@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animation Lab - Local AI Animation Pipeline - Todd Espy</title>
+    <meta name="description"
+        content="Animation Lab is Todd Espy's locally hosted AI animation pipeline on a single DGX Spark: scripted stages, measured GPU runs, decision records, and a short film made from photographed figurines." />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Animation Lab - Local AI Animation Pipeline - Todd Espy" />
+    <meta property="og:description" content="A locally hosted AI animation pipeline on one desktop-class box: scripted stages, measured GPU runs, decision records, and what did not work." />
+    <meta property="og:url" content="https://t-espy.github.io/animation-lab.html" />
+    <meta property="og:image" content="https://t-espy.github.io/images/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="Todd Espy, Principal Software Architect" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="site-nav.js" defer></script>
+    <script src="site-aside.js" defer></script>
+</head>
+<body>
+    <site-nav></site-nav>
+    <div class="layout">
+        <main class="content">
+            <div class="banner">
+                <h1>Animation Lab</h1>
+                <p>A locally hosted AI animation pipeline on one desktop-class box</p>
+                <p>Script · keyframes · voice · video · interpolation · edit</p>
+            </div>
+
+            <p>
+                Animation Lab is an automated pipeline I built that turns a short story and a set of reference photos
+                into a narrated, scored animated film. It runs entirely on one NVIDIA DGX Spark (GB10, ARM64, 128 GB of
+                memory shared by CPU and GPU), with a Windows desktop as a second box for 3D work. There is no cloud
+                rendering.
+            </p>
+            <p>
+                The test film is a family Christmas project: photographed nativity figurines that come to life and
+                tell the story. It is research only and will never be sold. The current full draft runs 172.7 seconds;
+                an earlier 39-second test short built end to end in 20.8 minutes.
+            </p>
+
+            <div class="stats">
+                <div class="stat"><span class="stat-value">2–3×</span><span class="stat-label">faster video renders from one log warning</span></div>
+                <div class="stat"><span class="stat-value">1 pass</span><span class="stat-label">picture, narration and music</span></div>
+                <div class="stat"><span class="stat-value">31</span><span class="stat-label">decision records</span></div>
+            </div>
+
+            <h2>The Pipeline</h2>
+            <div class="architecture-flow" aria-label="Animation Lab production flow">
+                <span>story</span><b>→</b><span>shot list</span><b>→</b><span>keyframes</span><b>→</b>
+                <span>voice</span><b>→</b><span>image-to-video</span><b>→</b><span>interpolate</span><b>→</b>
+                <span>edit</span>
+            </div>
+            <p>
+                Six scripted stages, each measured and each restartable on its own. A language model writes a structured
+                shot list. An image-editing model (Qwen-Image-Edit) composes the first frame of every shot from the
+                reference photos and keeps the characters on model. A local text-to-speech model voices the narration.
+                LTX, driven through ComfyUI's HTTP API, animates each shot from its first frame. RIFE interpolates to
+                50 fps, and ffmpeg cuts the film: dissolves, narration placed on the timeline, titles and fades.
+            </p>
+
+            <h2>Why It Is Hard</h2>
+            <p>
+                <strong>Unified memory.</strong> The GPU and CPU draw from one 128 GB pool. A video model that does not
+                fit does not fail cleanly; it pushes the whole machine into swap. Standard tools under-report free
+                memory, and a cgroup memory limit does not cover GPU allocations on this platform.
+            </p>
+            <p>
+                <strong>ARM64.</strong> Many tools ship no ARM64 build. Blender needed a custom build, Godot could not
+                render headless, and several face and rigging tools were blocked outright. Every compatibility claim had
+                to be tested on the box.
+            </p>
+            <p>
+                <strong>Fast-moving open models.</strong> The video model went from LTX-2.3 to LTX-2.5 during the
+                project, with new weight formats, a new ComfyUI release and new node packs.
+            </p>
+            <p>
+                <strong>A box that went down under load.</strong> Twice in one day: once unresponsive from memory
+                exhaustion, once a hard freeze with no log at all after a driver update.
+            </p>
+
+            <h2>How It Was Run</h2>
+            <table>
+                <tbody>
+                    <tr>
+                        <th>Decision records</th>
+                        <td>Every design decision with code consequences got an ADR before the code. A claim about a
+                            platform or performance is the command that measured it and its output. Wrong decisions are
+                            superseded by a new ADR that says what the old one got wrong.</td>
+                    </tr>
+                    <tr>
+                        <th>Failure modes</th>
+                        <td>Every defect is logged: what was assumed, what was true, how it was found, and which check
+                            now catches it.</td>
+                    </tr>
+                    <tr>
+                        <th>Instrumentation</th>
+                        <td>Every GPU run is wrapped by a measurement script (wall time, memory drawn, GPU utilisation,
+                            temperature, power) and a five-second trail written to disk, so a freeze leaves its last
+                            readings.</td>
+                    </tr>
+                    <tr>
+                        <th>Safety limits</th>
+                        <td>One model workload at a time, a 16 GB memory floor, and a kill-first priority on every model
+                            process so out-of-memory handling takes the model, not a running service.</td>
+                    </tr>
+                    <tr>
+                        <th>Human approval</th>
+                        <td>Installs, driver and toolkit changes, and new model pipelines need my explicit approval, run
+                            attended, and start small.</td>
+                    </tr>
+                    <tr>
+                        <th>Delegation</th>
+                        <td>Desk research and install-and-benchmark jobs ran as parallel AI coding agents from written
+                            briefs, with sources tagged official, community or unverified. All GPU work queued through one
+                            lock. Results were checked independently: narration by speech recognition, frames at full
+                            resolution, and my own eye and ear.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Results</h2>
+            <p>
+                <strong>Stability first.</strong> After the second crash, model work stopped until the box was fixed:
+                headless boot, a GPU clock cap applied at boot, earlier out-of-memory thresholds, kill-first priority
+                for model processes, and unused services disabled. The render that had frozen the box then completed in
+                409.5 s, against 418 s before the update. No crash since.
+            </p>
+            <p>
+                <strong>A 2–3× speedup from one warning.</strong> LTX-2.5 first ran far slower than LTX-2.3. The cause
+                was one line in the log: the PyTorch build I had pinned for safety was below CUDA 13, so ComfyUI had
+                quietly switched off its optimized kernels. Moving to PyTorch 2.15 built for CUDA 13.2 cut a 16-second
+                1280×704 shot from 777 s to 349 s (int8 weights) and from 989 s to 302 s (nvfp4). LTX-2.3 takes 403 s
+                for the same shot, so the newer model is now the faster one.
+            </p>
+            <p>
+                <strong>Picture, voice and music in one pass.</strong> One render now produces the animation, the
+                narrator's line and a music bed together, verified word for word by speech recognition, at no extra
+                time. LTX-2.5 is silent unless the prompt describes sound, so every clip's audio level is measured.
+            </p>
+
+            <div class="media-grid">
+                <figure class="media-card">
+                    <img class="case-study-image" src="images/animation-lab-storybook-ltx23.jpg"
+                        alt="Storybook-style Mary, Joseph and the haloed baby in a manger in a dark stable, rendered by LTX-2.3" />
+                    <figcaption>Storybook characters, LTX-2.3: the manger shot at 7 s.</figcaption>
+                </figure>
+                <figure class="media-card">
+                    <img class="case-study-image" src="images/animation-lab-storybook-ltx25.jpg"
+                        alt="The same storybook Mary, Joseph and baby, kneeling closer around the manger, rendered by LTX-2.5" />
+                    <figcaption>Same keyframe and seed on LTX-2.5, with narration and music from the prompt.</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                <strong>Better direction-following.</strong> On the figurine manger shot, LTX-2.5 performs the camera
+                push-in the prompt asks for, where LTX-2.3 drifted back to a wide shot, and the figures act more: Mary
+                smiles, the baby waves. The whole film is now being re-rendered on LTX-2.5 with the same script, prompts
+                and seeds, changing only the model.
+            </p>
+
+            <div class="media-grid">
+                <figure class="media-card">
+                    <img class="case-study-image" src="images/animation-lab-figurines-ltx23.jpg"
+                        alt="Nativity figurines in a twig stable seen from a wide angle under a starry sky, rendered by LTX-2.3" />
+                    <figcaption>Figurines, LTX-2.3: the camera drifts back to a wide shot.</figcaption>
+                </figure>
+                <figure class="media-card">
+                    <img class="case-study-image" src="images/animation-lab-figurines-ltx25.jpg"
+                        alt="Close view of the figurines: Mary smiling, the baby raising a hand in the manger, Joseph and the donkey behind" />
+                    <figcaption>Same keyframe and motion prompt on LTX-2.5: the push-in lands on the family.</figcaption>
+                </figure>
+            </div>
+
+            <h2>What Did Not Work</h2>
+            <p>
+                Ingredients, LTX-2.5's reference-sheet adapter, promises character consistency from one composite
+                sheet of the cast, without training. Four measured runs showed it renders a scene only at its training
+                size (768×448) and only on full-precision weights. On the compressed weights the pipeline uses, and at
+                full output size, it returns the reference sheet held still, while the log reports the adapter loaded
+                normally. Where it worked, a face smeared late in the clip. The plain clips were better, so it was set
+                aside, with the reason recorded.
+            </p>
+
+            <h2>What Is Next</h2>
+            <p>
+                Finish the LTX-2.5 draft of the film and compare it shot by shot with the previous one. Use LTX-2.5's
+                audio-to-video mode, which holds a supplied soundtrack fixed, to keep recorded narration rather than
+                generating a voice per clip. Then a redesigned character in the storybook version, music under the
+                whole film, and a final review at full quality.
+            </p>
+            <p>
+                Open video models are good enough to make a watchable short film on a single desktop-class machine, but
+                only with the discipline of a production system: measure before claiming, record decisions and
+                failures, protect the hardware, and keep a human at the steps that cannot be undone.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Python</span><span class="tag">ComfyUI</span><span class="tag">LTX-2.5</span>
+                <span class="tag">PyTorch</span><span class="tag">DGX Spark</span>
+                <span class="tag">Qwen-Image-Edit</span><span class="tag">ffmpeg</span>
+                <span class="tag">GPU Instrumentation</span><span class="tag">Decision Records</span>
+                <span class="tag">Multi-Agent Delegation</span>
+            </div>
+
+            <p class="repo-note">
+                The repository is private. This page describes the method and results without publishing the
+                implementation.
+            </p>
+        </main>
+        <site-aside></site-aside>
+    </div>
+</body>
+</html>
