@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>AI Animation and Voice: Research and Development - Todd Espy</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .solo { max-width: 920px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+        .solo table td, .solo table th { vertical-align: top; }
+        .verdict { font-weight: 600; white-space: nowrap; }
+        .note { color: #555; font-size: 0.95rem; }
+        .banner { background-image: url('images/jfp-banner.jpg'); }
+        @media (max-width: 700px) {
+            .solo table, .solo thead, .solo tbody, .solo tr, .solo th, .solo td { display: block; width: auto; }
+            .solo thead { display: none; }
+            .solo tr { border-bottom: 1px solid #ddd; padding: 0.5rem 0; }
+            .solo td, .solo th { padding: 0.2rem 0; border: 0; }
+            .solo .verdict { white-space: normal; }
+            .solo .stats { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="solo content">
+        <div class="banner">
+            <h1>AI Animation and Voice</h1>
+            <p>Research, evaluation and a working pipeline</p>
+            <p>Todd Espy · December 2026</p>
+        </div>
+
+        <p>
+            When we spoke, I had no animation or video work to show you. This page is what I have built since: a
+            research pipeline that turns a script and a cast into a short film with picture, voices and lip-sync, the
+            evaluations behind each tool choice, and the short films made with it.
+        </p>
+        <p>
+            It is a personal research project and a work in progress. Several of the films are first attempts: my
+            first animation, first lip-sync, first second-language version, and first renders on a second machine. The
+            evaluations and the process are the main result; the <a href="#films">films</a> are the evidence.
+        </p>
+
+        <div class="stats">
+            <div class="stat"><span class="stat-value">2</span><span class="stat-label">local GPU machines</span></div>
+            <div class="stat"><span class="stat-value">5</span><span class="stat-label">films, all first attempts</span></div>
+            <div class="stat"><span class="stat-value">2</span><span class="stat-label">languages, English and Spanish</span></div>
+            <div class="stat"><span class="stat-value">67</span><span class="stat-label">decision records</span></div>
+        </div>
+
+        <h2>Evaluations</h2>
+        <p>
+            Each tool was tested on the real hardware with a real shot, and the decision was written down with the
+            measurement behind it.
+        </p>
+        <table>
+            <thead>
+                <tr><th>Tool</th><th>What was measured</th><th>Verdict</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th>Kinoloom (open source, MIT) on the 8 GB desktop</th>
+                    <td>Can the newest LTX video model run on a consumer card? Yes: a 5-second 1920×1088 shot with sound
+                        in about 5 minutes, peak 7.8 of 8 GB. Three setups on one shot: naming the characters in the
+                        prompt drew the wrong people; one portrait per character with written looks, fed through a
+                        multiple-subject-reference LoRA, held the cast from the first frame to the last. Render time varied up to tenfold between shots, most likely when Windows
+                        spilled into shared memory; not yet confirmed. Its face-check model has non-commercial weights, so it
+                        is not used.</td>
+                    <td class="verdict">Adopt for desktop renders</td>
+                </tr>
+                <tr>
+                    <th>LTX-2.5 vs LTX-2.3 (video)</th>
+                    <td>The newer model first ran slower. One log warning showed the pinned PyTorch build had switched off
+                        the fast kernels; after the upgrade a 16-second shot fell from 989 s to 302 s, faster than
+                        LTX-2.3's 403 s. LTX-2.5 also follows camera directions better and generates sound with the
+                        picture.</td>
+                    <td class="verdict">Adopt</td>
+                </tr>
+                <tr>
+                    <th>Qwen3-TTS: preset voices vs designed voices</th>
+                    <td>The preset model offers a short fixed list of voices. The design model builds a voice from a description;
+                        eight narrators were generated for one verse and one picked by ear. Reading the whole narration
+                        in one pass kept the voice consistent from shot to shot.</td>
+                    <td class="verdict">Adopt</td>
+                </tr>
+                <tr>
+                    <th>Whisper (speech recognition)</th>
+                    <td>Word timestamps to cut a single reading into lines and check every line word for word. Once a
+                        trim threshold cut the soft end of a line; it was caught by ear, so every line now gets both
+                        checks.</td>
+                    <td class="verdict">Adopt, with a listening pass</td>
+                </tr>
+                <tr>
+                    <th>Unreal Engine layouts before video (Layout-to-Render IC-LoRA)</th>
+                    <td>3D layouts for the hardest shots, rendered as grey clay passes and fed to LTX through the
+                        Layout-to-Render IC-LoRA. The video model alone did 7 of 8 without them, in 16 minutes of GPU
+                        time, and the guided fight shots were no better by eye.</td>
+                    <td class="verdict">Only when the video model fails</td>
+                </tr>
+                <tr>
+                    <th>LTX "Ingredients" IC-LoRA (character reference sheet)</th>
+                    <td>An in-context LoRA meant to hold each character's look from one reference sheet of the cast,
+                        with no training. It rendered a scene only at its training size (768×448) on full-precision
+                        weights, and there a face smeared late in the clip. On the compressed weights we use, it
+                        reported 480 LoRA patches loaded but returned the reference sheet held still.</td>
+                    <td class="verdict">Reject for now</td>
+                </tr>
+                <tr>
+                    <th>Two models loaded at once</th>
+                    <td>Image and video models kept resident to save load time gave GPU allocation failures with
+                        26–41 GB reported free.</td>
+                    <td class="verdict">Batch by model instead</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>
+            <strong>LoRA testing.</strong> Three of these tests were LoRA adapters on top of the base video model: the
+            Ingredients IC-LoRA for character identity, the Layout-to-Render IC-LoRA for motion from 3D, and the
+            multiple-subject-reference LoRA Kinoloom uses to hold its cast. Only the last earned a place. An earlier
+            edge-control IC-LoRA, guided by edge renders from Blender, held the figures only where the 3D scene
+            matched them. No character LoRA has been trained yet; the casts are held by reference pictures and
+            written descriptions instead.
+        </p>
+
+        <h2>The Process</h2>
+        <p>
+            A script in numbered blocks and a cast (one picture and one voice description per character) go in. Seven
+            stages follow: shot list, voices, keyframes, animatic, video takes, take selection, and the edit. A person
+            approves the animatic before any video is rendered, and the film after. Only what changed is redone: every
+            stage's inputs are fingerprinted, so a fix to one shot re-renders that shot alone.
+        </p>
+        <p>
+            <strong>Casts and visual style come from Asset Factory.</strong> <a href="asset-factory.html">Asset Factory</a> is an image-generation
+            system I built earlier for character art: it produces portraits of a themed cast (Arthurian, Robin Hood
+            and others) in a chosen art style. The pipeline can take each character's picture straight from it by
+            theme and style, and the style becomes the film's look, written into every keyframe and motion prompt so
+            the sets and props match the characters. The Empty Chair uses the Arthurian cast in the cel-shaded style;
+            By the Fire uses the Robin Hood cast in the classical-oil style; the storybook Christmas cast was designed
+            with Asset Factory's storybook recipe, an oil-portrait reference followed by a storybook pass. Changing a
+            film's look is one edit: when King Arthur's cast switched from chibi to cel-shaded, only the keyframes and
+            video showing those characters were redone, and the script, voices and cut were reused untouched.
+        </p>
+        <p>
+            <strong>Takes are chosen, not trusted.</strong> Each shot is rendered several times. Every take records how
+            it was made (model, seed, prompt, inputs, GPU time) and carries automatic checks: people counted, pose, and
+            for talking shots whether the mouth moves. My verdicts decide; the checks rank what I haven't judged.
+        </p>
+        <p>
+            <strong>Every failure becomes a check.</strong> Each defect is logged with what was assumed, what was true,
+            how it was found, and what now catches it. Some examples:
+        </p>
+        <ul>
+            <li>A prompt that says "there is no second man by the fire" draws a second man. Prompts are now checked for
+                negated wording before anything renders.</li>
+            <li>About one lip-sync take in three came back with a frozen mouth. The runner now renders three per shot
+                and the mouth check picks one.</li>
+            <li>A soft line ending was trimmed as silence. Every cut line is now checked word for word, and listened to.</li>
+            <li>A close-up framed on one face invented a stranger. Talking shots are now framed over the listener's
+                shoulder, with both characters' screen positions fixed from the opening shot.</li>
+        </ul>
+        <p>
+            The work was done with AI coding agents (Claude Code, Grok and Codex) on both machines, each from a written brief, with me
+            directing, reviewing every result, and approving anything that installs software or can't be undone.
+        </p>
+        <p>
+            <strong>Engineering practice.</strong> Every design decision is recorded with the measurement behind it
+            (67 so far), and each model's licence is recorded in the decision that adopts it; non-commercial weights
+            are flagged and kept to test films. Code changes only on branches and reaches main through a script that
+            runs the tests (463 test functions) and pushes only if they pass. Every GPU run is measured for wall time,
+            memory and power, on both machines: an NVIDIA DGX Spark (Linux) and a Windows desktop with an 8 GB
+            RTX 3070 Ti.
+        </p>
+
+        <h2>The Review Viewer</h2>
+        <p>
+            The review step is built for people, not engineers. A web page on the local network shows every film,
+            shot, keyframe and take the pipeline has made, as pictures, organized by film and run. A reviewer searches
+            or clicks a film, plays any take, and marks it <strong>Good</strong>, <strong>Bad</strong> or
+            <strong>Unsure</strong> with one click. Reason tags (wrong action, off model, stranger, drift and others)
+            and a short note say why. Every verdict is kept with its date, so a decision can be revisited.
+        </p>
+        <p>
+            The verdicts drive the pipeline: when it assembles a film, it uses the take the reviewer marked good and
+            skips takes marked bad; when every take of a shot is marked bad, the shot is flagged for a re-render. Filters show only good, bad or unreviewed takes, so a reviewer can pick up
+            where they left off. The prompt and settings behind each take are shown beside it, so a reviewer can see
+            what was asked for and judge whether the take delivered it.
+        </p>
+        <div class="media-grid media-grid-wide">
+            <figure class="media-card">
+                <img loading="lazy" decoding="async" class="case-study-image" src="images/jfp-viewer-grid.jpg"
+                    alt="The review viewer: a grid of takes from the By the Fire film, with films and runs listed on the left and filters for type and verdict across the top" />
+                <figcaption>Browsing: every take as a picture, grouped by film and run, with type and verdict
+                    filters. A red B marks a take reviewed as bad.</figcaption>
+            </figure>
+            <figure class="media-card">
+                <img loading="lazy" decoding="async" class="case-study-image" src="images/jfp-viewer-review.jpg"
+                    alt="The review dialog for a Christmas film shot: the take on the left; on the right Good, Bad and Unsure buttons with Bad selected, reason tags with wrong action selected, the note Donkey leads, instead of Joseph, and the shot's details and prompt" />
+                <figcaption>Reviewing: a real review. The prompt asks for Joseph to lead the donkey;
+                    in the take the donkey leads. Marked Bad, tagged "wrong action", with a one-line note; this take
+                    was not used.</figcaption>
+            </figure>
+        </div>
+
+        <h2 id="films">The Films</h2>
+        <p class="note">All first attempts. Each caption says what it was testing.</p>
+        <div class="media-grid">
+            <figure class="media-card">
+                <video class="case-study-image" controls preload="none" poster="videos/first-christmas-storybook.jpg">
+                    <source src="videos/first-christmas-storybook.mp4" type="video/mp4" />
+                </video>
+                <figcaption><strong>The First Christmas</strong> (2:33). First animation: twelve narrated shots from Luke
+                    and Matthew, one designed narrator reading the whole script.</figcaption>
+            </figure>
+            <figure class="media-card">
+                <video class="case-study-image" controls preload="none" poster="videos/la-primera-navidad.jpg">
+                    <source src="videos/la-primera-navidad.mp4" type="video/mp4" />
+                </video>
+                <figcaption><strong>La Primera Navidad</strong> (2:17). First second-language version, same picture.
+                    AI-translated narration, not yet reviewed by a native speaker.</figcaption>
+            </figure>
+            <figure class="media-card">
+                <video class="case-study-image" controls preload="none" poster="videos/empty-chair.jpg">
+                    <source src="videos/empty-chair.mp4" type="video/mp4" />
+                </video>
+                <figcaption><strong>The Empty Chair</strong> (0:50). First lip-sync attempt: King Arthur and Merlin,
+                    cel-shaded, two voices.</figcaption>
+            </figure>
+            <figure class="media-card">
+                <video class="case-study-image" controls preload="none" poster="videos/magnificat-lipsync.jpg">
+                    <source src="videos/magnificat-lipsync.mp4" type="video/mp4" />
+                </video>
+                <figcaption><strong>Magnificat lip-sync test</strong> (0:06). Mary speaks the opening of the Magnificat
+                    (Luke 1:46–47, King James), kneeling in prayer in the stable. The recorded line drives the mouth: LTX-2.3 animates
+                    the still frame from the picture and the audio together. One of nine test shots, not a finished
+                    film. This was one of the clips that made a separate TTS engine a hard requirement.</figcaption>
+            </figure>
+            <figure class="media-card">
+                <video class="case-study-image" controls preload="none" poster="videos/by-the-fire.jpg">
+                    <source src="videos/by-the-fire.mp4" type="video/mp4" />
+                </video>
+                <figcaption><strong>By the Fire</strong> (0:29). First near-photoreal dialogue: Robin and Marian,
+                    lip-synced, eyelines matched shot to shot.</figcaption>
+            </figure>
+            <figure class="media-card">
+                <video class="case-study-image" controls preload="none" poster="videos/the-open-gate.jpg">
+                    <source src="videos/the-open-gate.mp4" type="video/mp4" />
+                </video>
+                <figcaption><strong>The Open Gate</strong> (0:45). First film rendered on the 8 GB desktop, through Kinoloom.
+                    The model generates the dialogue audio with the picture. Shots 3–5 are draft resolution, and the
+                    voices still change between shots.</figcaption>
+            </figure>
+        </div>
+
+        <h2>Not Done Yet</h2>
+        <ul>
+            <li>The pipeline is a work in progress. Reviewing takes needs no technical skill, but producing a film
+                still needs someone at the command line.</li>
+            <li>No voice conversion, audio cleanup or subtitles yet.</li>
+            <li>The Spanish text has not been reviewed by a native speaker.</li>
+            <li>The automatic people count misses near-photoreal faces; those shots were checked by eye.</li>
+            <li>Jobs can't yet be sent from one machine to the other automatically.</li>
+        </ul>
+
+        <h2>What It Shows</h2>
+        <p>
+            Open models on local hardware can now make short films with dialogue, lip-sync and a second language, but
+            only with the discipline of a production system. The larger result is the method: measure before claiming,
+            test each tool on a real shot, write down why it was adopted or rejected, turn every failure into a check,
+            and keep a person at the steps that matter.
+        </p>
+
+        <p class="note">
+            Todd Espy · <a href="mailto:todd.espy@gmail.com">todd.espy@gmail.com</a><br />
+            The code is in a private repository; this page describes the method and the results.
+        </p>
+    </main>
+</body>
+
+</html>
