@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Animation Lab - Local AI Animation Pipeline - Todd Espy</title>
+    <title>Animation Lab - Automated AI Film Production - Todd Espy</title>
     <meta name="description"
-        content="Animation Lab is Todd Espy's locally hosted AI animation pipeline on a single DGX Spark: scripted stages, measured GPU runs, decision records, and a short film made from photographed figurines." />
+        content="A two-machine, locally rendered AI film production research pipeline: reusable cast assets, scripted video and speech, automated quality control, and measured results." />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Animation Lab - Local AI Animation Pipeline - Todd Espy" />
-    <meta property="og:description" content="A locally hosted AI animation pipeline on one desktop-class box: scripted stages, measured GPU runs, decision records, and what did not work." />
+    <meta property="og:title" content="Animation Lab - Automated AI Film Production - Todd Espy" />
+    <meta property="og:description" content="Two GPUs, reusable assets, scripted video and speech, measured benchmarks, automated quality control, and candid engineering results." />
     <meta property="og:url" content="https://t-espy.github.io/animation-lab.html" />
     <meta property="og:image" content="https://t-espy.github.io/images/og-card.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -18,6 +18,30 @@
     <link rel="stylesheet" href="styles.css" />
     <script src="site-nav.js" defer></script>
     <script src="site-aside.js" defer></script>
+    <style>
+        .lab-nav { display:flex; flex-wrap:wrap; gap:.4rem 1rem; font-size:.86rem; margin:1rem 0; }
+        .lab-date { color:#666; font-size:.84rem; }
+        .lab-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0 1.5rem; }
+        .lab-card { border:1px solid #ddd; border-radius:8px; padding:1rem; min-width:0; }
+        .lab-card h3 { margin-top:0; }
+        .lab-card p:last-child { margin-bottom:0; }
+        .lab-video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#171717; border-radius:6px; }
+        .lab-media .media-card { border-bottom:1px solid #ddd; padding-bottom:.8rem; }
+        .lab-media h3 { font-size:.97rem; margin:.7rem 0 .25rem; }
+        .lab-media figcaption { line-height:1.5; }
+        .lab-flow { display:grid; gap:.6rem; text-align:center; }
+        .lab-node { background:#f7f9fb; border:1px solid #dce3e9; border-radius:7px; padding:.65rem; font-size:.88rem; }
+        .lab-flow .lab-grid { margin:0; text-align:left; }
+        .lab-arrow { color:#777; line-height:1; }
+        .lab-note { border-left:3px solid #0066cc; padding:.25rem .9rem; margin:1rem 0; background:#f6f9fc; }
+        .lab-scroll { overflow-x:auto; }
+        .lab-scroll table { width:100%; }
+        .lab-scroll th { vertical-align:top; }
+        .lab-state { font-weight:bold; color:#31596a; }
+        details.lab-detail { border-top:1px solid #ddd; padding:.75rem 0; }
+        details.lab-detail summary { cursor:pointer; font-weight:bold; color:#0066cc; }
+        @media (max-width:700px){ .lab-grid { grid-template-columns:1fr; } .lab-scroll table { min-width:470px; } }
+    </style>
 </head>
 <body>
     <site-nav></site-nav>
@@ -25,190 +49,210 @@
         <main class="content">
             <div class="banner">
                 <h1>Animation Lab</h1>
-                <p>A locally hosted AI animation pipeline on one desktop-class box</p>
-                <p>Script · keyframes · voice · video · interpolation · edit</p>
+                <p>Automated AI film production on two desktop machines</p>
+                <p>Reusable assets · speech and video · numerical quality control</p>
             </div>
-
-            <p>
-                Animation Lab is an automated pipeline I built that turns a short story and a set of reference photos
-                into a narrated, scored animated film. It runs entirely on one NVIDIA DGX Spark (GB10, ARM64, 128 GB of
-                memory shared by CPU and GPU), with a Windows desktop as a second box for 3D work. There is no cloud
-                rendering.
-            </p>
-            <p>
-                The test film is a family Christmas project: photographed nativity figurines that come to life and
-                tell the story. It is research only and will never be sold. The current full draft runs 172.7 seconds;
-                an earlier 39-second test short built end to end in 20.8 minutes.
-            </p>
-
+            <p class="lab-date">Research began December 13, 2026 · Status and measurements as of December 18, 2026</p>
+            <p>Animation Lab is my experimental, script-driven film production system. It turns a story and a reusable
+                cast into keyframes, voices, animated shots and an assembled film. The aim is a repeatable workflow,
+                not a collection of one-off prompts. I direct the work, choose approaches and approve results;
+                AI coding agents implement and test the tools. The examples below required no manual pixel editing.</p>
+            <p>After three decades of work with speech recognition and text-to-speech, this project extends that experience
+                into audiovisual generation, dialogue timing, character consistency and automated evaluation.
+                Media inference runs locally; hosted language models assist with planning and coding, and some initial
+                references were created with external tools. This is a research prototype, not a finished commercial studio platform.</p>
+            <nav class="lab-nav" aria-label="On this page">
+                <a href="#films">Film samples</a><a href="#architecture">Architecture</a><a href="#evaluations">Evaluations</a>
+                <a href="#quality">Quality and optimization</a><a href="#benchmarks">Benchmarks</a><a href="#limitations">Limitations</a>
+            </nav>
             <div class="stats">
-                <div class="stat"><span class="stat-value">2–3×</span><span class="stat-label">faster video renders from one log warning</span></div>
-                <div class="stat"><span class="stat-value">1 pass</span><span class="stat-label">picture, narration and music</span></div>
-                <div class="stat"><span class="stat-value">31</span><span class="stat-label">decision records</span></div>
+                <div class="stat"><span class="stat-value">2 GPUs</span><span class="stat-label">Linux ARM64 + Windows x86-64</span></div>
+                <div class="stat"><span class="stat-value">3.3×</span><span class="stat-label">LTX 2.5 render speedup on Spark</span></div>
+                <div class="stat"><span class="stat-value">70</span><span class="stat-label">architecture decision records</span></div>
             </div>
 
-            <h2>The Pipeline</h2>
-            <div class="architecture-flow" aria-label="Animation Lab production flow">
-                <span>story</span><b>→</b><span>shot list</span><b>→</b><span>keyframes</span><b>→</b>
-                <span>voice</span><b>→</b><span>image-to-video</span><b>→</b><span>interpolate</span><b>→</b>
-                <span>edit</span>
+            <h2 id="films">Film samples</h2>
+            <p>Selected clips from the first week of experiments. These are compressed viewing copies of work in progress,
+                not a curated claim of production-ready quality. Play with sound to hear the voice experiments.</p>
+            <div class="media-grid lab-media">
+                <figure class="media-card">
+                    <video class="lab-video" controls playsinline preload="metadata" aria-label="Storybook Christmas excerpt" src="media/animation-lab/christmas-storybook.mp4"></video>
+                    <h3>The First Christmas — storybook</h3>
+                    <figcaption>Excerpt from an earlier storybook draft. Multi-shot narrative, reference-driven cast and narration.
+                        A later runner cut measures 138.1 seconds across 12 narrated shots; final review is still owed.</figcaption>
+                </figure>
+                <figure class="media-card">
+                    <video class="lab-video" controls playsinline preload="metadata" aria-label="King Arthur dialogue test" src="media/animation-lab/arthur-dialogue.mp4"></video>
+                    <h3>King Arthur — dialogue test</h3>
+                    <figcaption>Audio-conditioned dialogue with a stylized cast. The later <em>Empty Chair</em> cut runs 41.9 seconds,
+                        with six speaking shots out of eight. Mouth movement is measured, not proof of accurate lip sync.</figcaption>
+                </figure>
+                <figure class="media-card">
+                    <video class="lab-video" controls playsinline preload="metadata" aria-label="Mongol steampunk test" src="media/animation-lab/mongol-steampunk.mp4"></video>
+                    <h3>Mongol steampunk — Windows test</h3>
+                    <figcaption>A cinematic genre experiment generated on the RTX 3070 Ti while Spark handled other work.
+                        The source sample was 1920×1088, approximately five seconds. An alternative Windows cut
+                        of <em>The Open Gate</em> runs 45.3 seconds.</figcaption>
+                </figure>
+                <figure class="media-card">
+                    <video class="lab-video" controls playsinline preload="metadata" aria-label="Robin Hood bridge fight test" src="media/animation-lab/bridge-fight.mp4"></video>
+                    <h3>Robin Hood — bridge fight experiment</h3>
+                    <figcaption>A deliberately difficult test of two characters, props and physical interaction.
+                        The choreography remains unresolved; this clip illustrates the kind of motion being investigated.</figcaption>
+                </figure>
             </div>
-            <p>
-                Six scripted stages, each measured and each restartable on its own. A language model writes a structured
-                shot list. An image-editing model (Qwen-Image-Edit) composes the first frame of every shot from the
-                reference photos and keeps the characters on model. A local text-to-speech model voices the narration.
-                LTX, driven through ComfyUI's HTTP API, animates each shot from its first frame. RIFE interpolates to
-                50 fps, and ffmpeg cuts the film: dissolves, narration placed on the timeline, titles and fades.
-            </p>
+            <p><strong>Other work:</strong> the initial 39-second <em>Ember</em> feasibility short built end to end in 20.8 minutes.
+                The near-photoreal Robin and Marian dialogue film <em>By the Fire</em> was 29.6 seconds before dialogue timing changes;
+                its frozen mouths and rushed pacing required further work. Neither is claimed to be a finished release.</p>
 
-            <h2>Why It Is Hard</h2>
-            <p>
-                <strong>Unified memory.</strong> The GPU and CPU draw from one 128 GB pool. A video model that does not
-                fit does not fail cleanly; it pushes the whole machine into swap. Standard tools under-report free
-                memory, and a cgroup memory limit does not cover GPU allocations on this platform.
-            </p>
-            <p>
-                <strong>ARM64.</strong> Many tools ship no ARM64 build. Blender needed a custom build, Godot could not
-                render headless, and several face and rigging tools were blocked outright. Every compatibility claim had
-                to be tested on the box.
-            </p>
-            <p>
-                <strong>Fast-moving open models.</strong> The video model went from LTX-2.3 to LTX-2.5 during the
-                project, with new weight formats, a new ComfyUI release and new node packs.
-            </p>
-            <p>
-                <strong>A box that went down under load.</strong> Twice in one day: once unresponsive from memory
-                exhaustion, once a hard freeze with no log at all after a driver update.
-            </p>
+            <h2 id="architecture">Production architecture</h2>
+            <div class="lab-flow" aria-label="Production architecture">
+                <div class="lab-node"><strong>Story, creative direction and reusable cast</strong><br>
+                    <a href="asset-factory.html">Asset Factory</a> character references and styles · voice assignments</div>
+                <div class="lab-arrow" aria-hidden="true">↓</div>
+                <div class="lab-node"><strong>Film runner</strong><br>Schema-checked shot list → voice → keyframe candidates → animatic → human approval</div>
+                <div class="lab-arrow" aria-hidden="true">↓</div>
+                <div class="lab-grid">
+                    <div class="lab-card">
+                        <h3>DGX Spark · primary production</h3>
+                        <p>GB10 GPU, ARM64 Ubuntu, 128 GB unified memory. Python orchestration, ComfyUI HTTP API,
+                        LTX 2.5 image-to-video, LTX 2.3 audio-conditioned video, Qwen Image Edit and Qwen3-TTS.</p>
+                    </div>
+                    <div class="lab-card">
+                        <h3>Windows i9 · alternative paths</h3>
+                        <p>RTX 3070 Ti, 8 GB dedicated VRAM. Kinoloom/ComfyUI alternate generation,
+                        UE 5.9 with GaiA and Kimodo, Blender meshing/rigging, scripted scene layout and geometry QC.</p>
+                    </div>
+                </div>
+                <div class="lab-arrow" aria-hidden="true">↓</div>
+                <div class="lab-node"><strong>Quality checks, take selection, edit and mix</strong><br>
+                    Per-shot provenance · selective re-render · RIFE/FFmpeg tools · human final review</div>
+                <div class="lab-arrow" aria-hidden="true">↓</div>
+                <div class="lab-node"><strong>Film and browser-based output viewer</strong><br>Shot and take review · good/bad/unsure verdicts · previous takes preserved</div>
+            </div>
+            <p class="lab-note">The Spark and Windows GPU workloads can run concurrently on separate machines; large
+                models are serialized on Spark. Kinoloom and UE experiments are separate production paths, not yet fully
+                integrated into a unified cross-machine scheduler.</p>
+            <p>The seven-stage runner stores input fingerprints for voices, keyframes and renders, so changes rebuild
+                only stale work. It preserves approved clips, keeps alternate takes and ranks them using QC findings and
+                human verdicts. The animatic and assembled film have approval gates. A web viewer grew from a searchable
+                asset browser into a shot/take review interface; it is not yet a full production editor.</p>
+            <details class="lab-detail">
+                <summary>Implementation detail: two code paths and their interfaces</summary>
+                <p><strong>Spark:</strong> Python film runner, structured shot specs, designed and custom voices, image generation,
+                    ComfyUI workflow conversion and batching, take management, provenance, frame/clip QC, media assembly,
+                    GPU instrumentation and a web viewer. The runner uses LTX 2.5 for most action and LTX 2.3 for supplied dialogue audio.</p>
+                <p><strong>Windows:</strong> scripted Unreal scene construction and camera coverage, clay/ID/normal passes for
+                    layout-conditioned experiments, motion and geometry checks, a constrained numerical fixer, Blender mesh prep
+                    and alternative quantized video workflows under Kinoloom. Cross-platform tests are partitioned by machine.
+                    This is heterogeneous compute, not a single pooled GPU memory system.</p>
+            </details>
 
-            <h2>How It Was Run</h2>
-            <table>
+            <h2 id="evaluations">Technology evaluations and decisions</h2>
+            <div class="lab-scroll"><table>
+                <thead><tr><th scope="col">Approach</th><th scope="col">Disposition and evidence</th></tr></thead>
                 <tbody>
-                    <tr>
-                        <th>Decision records</th>
-                        <td>Every design decision with code consequences got an ADR before the code. A claim about a
-                            platform or performance is the command that measured it and its output. Wrong decisions are
-                            superseded by a new ADR that says what the old one got wrong.</td>
-                    </tr>
-                    <tr>
-                        <th>Failure modes</th>
-                        <td>Every defect is logged: what was assumed, what was true, how it was found, and which check
-                            now catches it.</td>
-                    </tr>
-                    <tr>
-                        <th>Instrumentation</th>
-                        <td>Every GPU run is wrapped by a measurement script (wall time, memory drawn, GPU utilisation,
-                            temperature, power) and a five-second trail written to disk, so a freeze leaves its last
-                            readings.</td>
-                    </tr>
-                    <tr>
-                        <th>Safety limits</th>
-                        <td>One model workload at a time, a 16 GB memory floor, and a kill-first priority on every model
-                            process so out-of-memory handling takes the model, not a running service.</td>
-                    </tr>
-                    <tr>
-                        <th>Human approval</th>
-                        <td>Installs, driver and toolkit changes, and new model pipelines need my explicit approval, run
-                            attended, and start small.</td>
-                    </tr>
-                    <tr>
-                        <th>Delegation</th>
-                        <td>Desk research and install-and-benchmark jobs ran as parallel AI coding agents from written
-                            briefs, with sources tagged official, community or unverified. All GPU work queued through one
-                            lock. Results were checked independently: narration by speech recognition, frames at full
-                            resolution, and my own eye and ear.</td>
-                    </tr>
+                    <tr><th scope="row">LTX 2.5 / ComfyUI</th><td><span class="lab-state">Primary.</span> More expressive movement and better direction-following in tested clips than 2.3; also more drift. Quantized weights and optimized kernels are important on Spark.</td></tr>
+                    <tr><th scope="row">LTX 2.3 audio-to-video</th><td><span class="lab-state">In use.</span> Preserves a supplied dialogue recording. Variable mouth motion and occasional identity errors, so multiple takes and review remain necessary.</td></tr>
+                    <tr><th scope="row">Qwen Image Edit / Asset Factory / Qwen3-TTS</th><td><span class="lab-state">Integrated.</span> Reusable cast assets, composition and keyframes, character voices. Reference quality and shot staging still matter.</td></tr>
+                    <tr><th scope="row">LTX Ingredients / adapters</th><td><span class="lab-state">Limited.</span> Early trials with compressed weights and larger resolutions returned the reference image rather than a scene. Training-size full-precision trials worked imperfectly. Keyframes became the practical default.</td></tr>
+                    <tr><th scope="row">Blender hybrid / mesh and rigging</th><td><span class="lab-state">Demonstrated, deferred.</span> Scripted layout and render passes, generative enhancement, incremental recomposition and validation were built. Hunyuan3D, UniRig, Make-It-Animatable and related tools were investigated; topology, stylized rigs and ARM64 compatibility limited results.</td></tr>
+                    <tr><th scope="row">UE 5.9 / GaiA / Kimodo / motion tools</th><td><span class="lab-state">Demonstrated, deprioritized.</span> Scripted scenes, cameras, motion, masks and QC. Direct LTX generation was sufficient for 7 of 8 difficult shots in one small comparison. UE also failed to solve convincing staff-fight choreography.</td></tr>
+                    <tr><th scope="row">Kinoloom (Windows)</th><td><span class="lab-state">Working alternative, under evaluation.</span> Quantized LTX 2.5 workflows generated clips on the 8 GB 3070 Ti. Measured identity failures as well as successful examples; not yet the default engine.</td></tr>
                 </tbody>
-            </table>
+            </table></div>
 
-            <h2>Results</h2>
-            <p>
-                <strong>Stability first.</strong> After the second crash, model work stopped until the box was fixed:
-                headless boot, a GPU clock cap applied at boot, earlier out-of-memory thresholds, kill-first priority
-                for model processes, and unused services disabled. The render that had frozen the box then completed in
-                409.5 s, against 418 s before the update. No crash since.
-            </p>
-            <p>
-                <strong>A 2–3× speedup from one warning.</strong> LTX-2.5 first ran far slower than LTX-2.3. The cause
-                was one line in the log: the PyTorch build I had pinned for safety was below CUDA 13, so ComfyUI had
-                quietly switched off its optimized kernels. Moving to PyTorch 2.15 built for CUDA 13.2 cut a 16-second
-                1280×704 shot from 777 s to 349 s (int8 weights) and from 989 s to 302 s (nvfp4). LTX-2.3 takes 403 s
-                for the same shot, so the newer model is now the faster one.
-            </p>
-            <p>
-                <strong>Picture, voice and music in one pass.</strong> One render now produces the animation, the
-                narrator's line and a music bed together, verified word for word by speech recognition, at no extra
-                time. LTX-2.5 is silent unless the prompt describes sound, so every clip's audio level is measured.
-            </p>
+            <h3>Kinoloom: alternative production on Windows</h3>
+            <p>Rather than treating the i9 as only a 3D workstation, I evaluated Kinoloom as a second video production system,
+                using community W4A8 ConvRot LTX 2.5 weights, Gemma and ComfyUI. A successful 121-frame, 1920×1088,
+                24 fps source clip took 4 minutes 48 seconds. The first run reached 7,801 MiB of GPU memory including
+                the desktop. Other runs took 5:04 and 14:24 and failed character identity. Cast portraits and explicit
+                descriptions improved the results. This makes concurrent production practical, but is not evidence of
+                parity with the Spark pipeline or of reliable character identity across an entire film.</p>
+            <p>Model, adapter and tooling licenses must be evaluated separately; a permissive code license does not
+                automatically grant rights to every downloaded weight or generated asset.</p>
 
-            <div class="media-grid">
-                <figure class="media-card">
-                    <img class="case-study-image" src="images/animation-lab-storybook-ltx23.jpg"
-                        alt="Storybook-style Mary, Joseph and the haloed baby in a manger in a dark stable, rendered by LTX-2.3" />
-                    <figcaption>Storybook characters, LTX-2.3: the manger shot at 7 s.</figcaption>
-                </figure>
-                <figure class="media-card">
-                    <img class="case-study-image" src="images/animation-lab-storybook-ltx25.jpg"
-                        alt="The same storybook Mary, Joseph and baby, kneeling closer around the manger, rendered by LTX-2.5" />
-                    <figcaption>Same keyframe and seed on LTX-2.5, with narration and music from the prompt.</figcaption>
-                </figure>
+            <h2 id="quality">Automated quality control and numerical optimization</h2>
+            <div class="lab-grid">
+                <div class="lab-card">
+                    <h3>Generated image and video QC</h3>
+                    <p>Compare expected cast count and placement; check persistent objects and pose/anatomy;
+                        flag unexpected people, missing halos, a moving chest lid, walking order and an extra arm.
+                        Score candidates before rendering and review clips after rendering.</p>
+                </div>
+                <div class="lab-card">
+                    <h3>Deterministic 3D scene QC</h3>
+                    <p>Frame coverage, character overlap, foot support, foot sliding, sudden head/pelvis changes,
+                        water intersection and spec-defined contact. Record worst value, offending frame,
+                        tolerance and amount outside tolerance.</p>
+                </div>
             </div>
+            <p>In UE, geometry is available before photoreal rendering. A constrained optimizer (SLSQP) proposes small
+                corrections, with deterministic checks and a render-and-verify step. Of 20 proposals, seven were rendered;
+                five were accepted (three eliminated the measured defects, two reduced them), and two were rolled back
+                because they introduced new defects. Geometry optimization alone did not repair motion pops, sliding or
+                interaction choreography. Everyday motion benchmarks include sitting, walking, an embrace and kneeling.</p>
+            <p>For generated video, pose-model mouth and eye regions provide a simple mouth-motion heuristic.
+                It matched ten previously judged takes, but only about one in three dialogue takes had detectable mouth
+                movement. The posture check caught five of nine known defects (56% recall) without false positives in
+                31 samples. These are small internal tests, not general accuracy estimates. Neither moving lips nor an
+                audio transcript establishes phoneme-level synchronization.</p>
+            <p>Speech is designed and synthesized before rendering dialogue; the runner aligns the picture to the
+                supplied line, including silence for anticipation and reaction. One persistent failure produced twelve
+                frozen-mouth takes, so the line was moved off-screen over a reaction shot. The system now defaults to
+                multiple dialogue takes and preserves actual approved video rather than regenerating it.</p>
 
-            <p>
-                <strong>Better direction-following.</strong> On the figurine manger shot, LTX-2.5 performs the camera
-                push-in the prompt asks for, where LTX-2.3 drifted back to a wide shot, and the figures act more: Mary
-                smiles, the baby waves. The whole film is now being re-rendered on LTX-2.5 with the same script, prompts
-                and seeds, changing only the model.
-            </p>
+            <h2 id="benchmarks">Measured performance and engineering practice</h2>
+            <div class="lab-scroll"><table>
+                <thead><tr><th scope="col">Measurement</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Spark, LTX 2.5 NVFP4</th><td>989 → 302 seconds for a 16-second 1280×704 shot after optimized kernels were enabled (3.3× speedup). Comparable LTX 2.3 run: 403 seconds.</td></tr>
+                    <tr><th scope="row">Joint audio/video generation</th><td>302 seconds without requested audio versus 295 seconds with narration and music on one matched run; the difference is within run-to-run variation. This does not guarantee precise dialogue or timing.</td></tr>
+                    <tr><th scope="row">UE correction</th><td>CPU optimization 0.04–17 seconds; render verification 80–130 seconds, on tested shots.</td></tr>
+                    <tr><th scope="row">GPU safety</th><td>Measured wall time, memory, utilization, temperature and power; serialized heavy model jobs and persistent telemetry to diagnose failures.</td></tr>
+                </tbody>
+            </table></div>
+            <p>The largest performance change came from reading a warning: a pinned PyTorch build silently disabled
+                optimized ComfyUI kernels. Moving to a CUDA 13.2 build changed the economics of the render without
+                changing the model. A single matched audio experiment produced the expected spoken line and music in
+                the same generation pass.</p>
+            <details class="lab-detail">
+                <summary>Operational failures and changes</summary>
+                <p>Two early system failures included memory exhaustion and a hard freeze after a driver update.
+                    Unified memory is not equivalent to dedicated VRAM, and ordinary cgroup limits do not cover every
+                    GPU allocation. The fixes included headless operation, a GPU clock cap, earlier memory thresholds,
+                    kill-priority and a persistent hardware log. Later tests found driver context-allocation failures
+                    even with apparently available memory when Qwen and LTX were co-resident. Heavy stages are now
+                    batched separately, with a stricter free-memory floor and kernel-log checks.</p>
+                <p>Other defects included successful exit codes without output, miswired ComfyUI subgraphs,
+                    image-edit prompts passed to the wrong input, and reference turnarounds that did not actually
+                    show the intended orientation. Explicit output checks, schema validation, regression tests and
+                    recorded failures are part of the response, not an assurance that all defects are solved.</p>
+            </details>
+            <p>I use AI agents for bounded parallel research and implementation, with written briefs, architecture decision
+                records, measured experiments and test gates. I review outcomes and choose which changes to pursue.
+                The repo recorded 70 ADRs in the first week; the decision history includes rejected and superseded approaches.</p>
 
-            <div class="media-grid">
-                <figure class="media-card">
-                    <img class="case-study-image" src="images/animation-lab-figurines-ltx23.jpg"
-                        alt="Nativity figurines in a twig stable seen from a wide angle under a starry sky, rendered by LTX-2.3" />
-                    <figcaption>Figurines, LTX-2.3: the camera drifts back to a wide shot.</figcaption>
-                </figure>
-                <figure class="media-card">
-                    <img class="case-study-image" src="images/animation-lab-figurines-ltx25.jpg"
-                        alt="Close view of the figurines: Mary smiling, the baby raising a hand in the manger, Joseph and the donkey behind" />
-                    <figcaption>Same keyframe and motion prompt on LTX-2.5: the push-in lands on the family.</figcaption>
-                </figure>
-            </div>
-
-            <h2>What Did Not Work</h2>
-            <p>
-                Ingredients, LTX-2.5's reference-sheet adapter, promises character consistency from one composite
-                sheet of the cast, without training. Four measured runs showed it renders a scene only at its training
-                size (768×448) and only on full-precision weights. On the compressed weights the pipeline uses, and at
-                full output size, it returns the reference sheet held still, while the log reports the adapter loaded
-                normally. Where it worked, a face smeared late in the clip. The plain clips were better, so it was set
-                aside, with the reason recorded.
-            </p>
-
-            <h2>What Is Next</h2>
-            <p>
-                Finish the LTX-2.5 draft of the film and compare it shot by shot with the previous one. Use LTX-2.5's
-                audio-to-video mode, which holds a supplied soundtrack fixed, to keep recorded narration rather than
-                generating a voice per clip. Then a redesigned character in the storybook version, music under the
-                whole film, and a final review at full quality.
-            </p>
-            <p>
-                Open video models are good enough to make a watchable short film on a single desktop-class machine, but
-                only with the discipline of a production system: measure before claiming, record decisions and
-                failures, protect the hardware, and keep a human at the steps that cannot be undone.
-            </p>
-
+            <h2 id="limitations">What remains unfinished</h2>
+            <ul>
+                <li>Complex physical interaction, particularly credible fights, remains difficult in both direct video and current UE workflows. It is deferred, not solved.</li>
+                <li>Prompt-only generation can invent people, change costumes and ignore spatial instructions; cross-shot identity, contact, eyelines and continuity still need more robust checks.</li>
+                <li>Audio-conditioned shots often need retries. Mouth motion is not a lip-sync score, and automated audio-quality review remains incomplete.</li>
+                <li>Guided/layout and chained motion experiments exist outside the film runner; their automatic fallback integration, prompt-negation checks and run-level locking remain open.</li>
+                <li>QC benchmarks are small and need held-out tests. Numerical scene fixes need broader coverage before automatic acceptance is safe.</li>
+            </ul>
+            <p><strong>Next:</strong> improve dialogue and continuity, validate scoring on more films, integrate reliable
+                fallback routes, make the viewer a more complete review and production interface, and benchmark Kinoloom
+                further across both visual style and identity. The goal is demonstrably repeatable production, not
+                maximizing the number of models installed.</p>
             <div class="tags">
-                <span class="tag">Python</span><span class="tag">ComfyUI</span><span class="tag">LTX-2.5</span>
-                <span class="tag">PyTorch</span><span class="tag">DGX Spark</span>
-                <span class="tag">Qwen-Image-Edit</span><span class="tag">ffmpeg</span>
-                <span class="tag">GPU Instrumentation</span><span class="tag">Decision Records</span>
-                <span class="tag">Multi-Agent Delegation</span>
+                <span class="tag">Python</span><span class="tag">ComfyUI</span><span class="tag">LTX 2.3 / 2.5</span>
+                <span class="tag">Qwen3-TTS</span><span class="tag">ASR</span><span class="tag">Kinoloom</span>
+                <span class="tag">Unreal Engine</span><span class="tag">Blender</span><span class="tag">Numerical Optimization</span>
+                <span class="tag">GPU Instrumentation</span><span class="tag">AI Agents</span><span class="tag">Automated QC</span>
             </div>
-
-            <p class="repo-note">
-                The repository is private. This page describes the method and results without publishing the
-                implementation.
-            </p>
+            <p class="repo-note">Companion project: <a href="asset-factory.html">Asset Factory</a>. The Animation Lab source
+                repository is private; this case study summarizes selected results and limitations without publishing the implementation.</p>
         </main>
         <site-aside></site-aside>
     </div>
