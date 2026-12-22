@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autonomous Improvement Rate II: The Expanding Opportunity Space - Todd Espy</title>
+    <meta name="description" content="A follow-on to Autonomous Improvement Rate: AI changes not only how quickly we investigate questions, but which questions we can afford to ask and who can ask them." />
+    <link rel="canonical" href="https://t-espy.github.io/autonomous-improvement-opportunity-space.html" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="site-nav.js" defer></script>
+    <script src="site-aside.js" defer></script>
+</head>
+<body>
+    <site-nav></site-nav>
+    <div class="layout">
+        <main class="content">
+            <div class="banner">
+                <h1>Autonomous Improvement Rate II: The Expanding Opportunity Space</h1>
+                <p>From faster individual experiments to a faster, broader process of discovery</p>
+            </div>
+            <p><a class="contact-link" href="autonomous-improvement-rate.html">← Read the original Autonomous Improvement Rate article</a></p>
+
+            <p>
+                I've been thinking about a limitation of my original model. It describes how quickly a system improves once it has an objective and a feedback loop. But what happens when the cost of investigation falls far enough that we start pursuing questions we would never have considered worth investigating?
+            </p>
+            <p>
+                The distinction matters. Completing the same work faster is valuable. Making entirely new work feasible may be much more valuable.
+            </p>
+
+            <h2>From faster answers to more questions</h2>
+            <p>
+                The original model proposed three factors that control the rate of improvement of an individual system:
+            </p>
+            <div class="project equation-card">
+                <div class="equation" role="math" aria-label="R sub A is approximately E sub t times I sub E times eta sub L">
+                    <span>R<sub>A</sub></span><span class="equation-op">≈</span><span>E<sub>t</sub></span><span class="equation-op">×</span><span>I<sub>E</sub></span><span class="equation-op">×</span><span>η<sub>L</sub></span>
+                </div>
+                <p class="equation-caption"><strong>Iteration throughput × useful information per iteration × learning efficiency</strong></p>
+            </div>
+            <p>
+                A December 2026 study from Google, Google DeepMind and MIT FutureTech reported that roughly two-thirds of surveyed scientists using AI said they could now pursue research questions they previously considered impractical or impossible. That is a self-reported finding, not a measurement of additional discoveries, but it is the part of the study I find most interesting.
+            </p>
+            <p>
+                Imagine a researcher with twenty interesting hypotheses and four working weeks available for preliminary investigation. If each investigation takes two weeks, only two hypotheses get a serious look. If it takes one day, all twenty can be explored. This is an illustrative calculation, not a general estimate of AI productivity. The point is that the economics of exploration have changed.
+            </p>
+            <p>
+                <strong>The economic value of answering known questions faster may ultimately be dwarfed by the value of answering questions that previously would never have been asked.</strong>
+            </p>
+
+            <h2>The opportunity space is expanding</h2>
+            <p>
+                By opportunity space I mean the set of problems and experiments that an investigator can realistically pursue given available time, expertise, money, compute, data, equipment and access to verification. It is a practical frontier, not the set of all conceivable questions.
+            </p>
+            <p>
+                AI changes that frontier in several ways:
+            </p>
+            <ul>
+                <li>Questions that were too expensive to explore become affordable.</li>
+                <li>Researchers can venture into adjacent disciplines with less initial investment in acquiring expertise.</li>
+                <li>Independent investigators and small teams can undertake projects previously requiring larger organizations.</li>
+                <li>New results and reusable tools reveal further questions that were not apparent when the work began.</li>
+            </ul>
+            <p>
+                Cost is only one consideration. A question still needs to be worth asking, and the results need to be verifiable. But the cost of a preliminary investigation can fall enough that curiosity, rather than the need to justify a large upfront investment, drives more of the search.
+            </p>
+            <p>
+                I've seen a modest version of this in my own work. Investigating automated animation led me into video generation, synthetic speech, numerical optimization and automated quality control. Those same tools turned out to be useful for automating real estate marketing and producing hyperlocal information. The latter was not the original objective. It emerged from the work.
+            </p>
+
+            <h2>From one improving system to many</h2>
+            <p>
+                The original equation concerned a single loop. At the level of a research portfolio or a population of investigators, a second effect appears: more people and autonomous systems can run useful loops.
+            </p>
+            <div class="project">
+                <h3 style="text-align:center;" role="math" aria-label="Aggregate improvement rate is approximately the sum from i equals one to N of w sub i times E sub t i times I sub E i times eta sub L i">R<sub>aggregate</sub> ≈ ∑<sub>i=1</sub><sup>N</sup> w<sub>i</sub> E<sub>t,i</sub> I<sub>E,i</sub> η<sub>L,i</sub></h3>
+                <p style="text-align:center;">A first-order model of improvement across a portfolio of investigative systems</p>
+            </div>
+            <p>
+                Here N is the number of active investigative loops, not simply the number of agents launched. The weights w<sub>i</sub> express each loop's contribution to a common, declared measure of value or performance.
+            </p>
+            <p>
+                Adding rates only makes sense when their units are comparable, their contributions are not double-counted, and the chosen objective is meaningful. There is no obvious universal unit in which to add a better software build, a new mathematical theorem and a medical discovery. At the civilization level the equation is a conceptual decomposition, not a directly measurable scalar or an economic forecast.
+            </p>
+            <p>
+                For a portfolio whose contributions can be compared, a doubling of the number of equally productive investigators, combined with a fivefold increase in throughput and a doubling of both information yield and learning efficiency, would imply a fortyfold increase in the simple model. That is a hypothetical sensitivity example. It assumes independent gains, equal baseline productivity, no duplication and no new resource constraints.
+            </p>
+
+            <h2>The loops interact</h2>
+            <p>
+                Investigators are not independent. A useful result from one loop can become the tool, evidence or starting point for another. Better AI can help design better robots; better robots can run more physical experiments; materials and process discoveries can improve computing infrastructure; better computing can support further research.
+            </p>
+            <p style="text-align:center;"><strong>new capabilities → new feasible questions → new investigations → new capabilities</strong></p>
+            <p>
+                This is distinct from a system improving itself. It is a network of systems improving one another and opening new areas of inquiry. It does not require any one system to become generally intelligent enough to solve every problem.
+            </p>
+            <p>
+                Interactions can also reduce the aggregate rate. Parallel teams may repeat the same work, compete for scarce computing or laboratory capacity, or propagate the same erroneous assumptions. Independent replication can be valuable, but duplicated activity is not automatically additional progress. A failure to measure the difference between genuine new evidence and repeated output can make a seemingly faster network less productive.
+            </p>
+
+            <h2>What would make this testable?</h2>
+            <ul>
+                <li><strong>Opportunity expansion:</strong> count worthwhile questions attempted that would have been deferred under prior resource constraints; document the baseline and track how many produce credible outcomes.</li>
+                <li><strong>Individual improvement:</strong> measure verified progress per unit of time and scarce resources, as in the original model.</li>
+                <li><strong>Aggregate improvement:</strong> measure distinct, independently validated contributions to a shared objective across multiple loops, not the sum of generated artifacts.</li>
+                <li><strong>Cross-loop effects:</strong> trace which results or tools are reused and whether they measurably improve subsequent work.</li>
+            </ul>
+            <p>
+                More questions, faster experiments and more generated artifacts are not evidence of greater discovery unless the evidence survives verification. Laboratory throughput, human attention, independent replication, financing and the difficulty of deploying discoveries in the physical world may still dominate the outcome. Positive feedback is a mechanism, not proof of perpetual acceleration.
+            </p>
+
+            <h2>Why this matters</h2>
+            <p>
+                The most interesting possibility is not simply that the same scientists and engineers will do their existing jobs faster. It is that many more people will be able to follow their curiosity, and that those investigations can be connected through increasingly capable, reusable tools.
+            </p>
+            <p>
+                I don't know how large the resulting acceleration will be. But I think the distinction between faster work and an expanding opportunity space is essential to understanding what is happening.
+            </p>
+
+            <h2>References and related notes</h2>
+            <ul>
+                <li><a class="contact-link" href="https://ai.google/static/documents/AIinScience2.0.pdf">AI in Science: Early Insights, v2</a> — Google, Google DeepMind and MIT FutureTech, December 2026. The survey motivates the opportunity-space hypothesis; it does not establish a causal discovery-rate multiplier.</li>
+                <li><a class="contact-link" href="https://doi.org/10.1039/D5MH01984B">Lee et al., Toward self-driving laboratory 2.0 for chemistry and materials discovery</a> — Materials Horizons, 2026. Related work on experimental throughput, information gain, and scientific learning.</li>
+                <li><a class="contact-link" href="autonomous-improvement-rate-technical.html">Autonomous Improvement Rate — Technical Notes</a> — dimensional interpretation, feedback fidelity, interactions and falsifiable predictions.</li>
+            </ul>
+            <p class="repo-note">Todd Espy · December 22, 2026 · Follow-on to the August 2026 formulation</p>
+        </main>
+        <site-aside></site-aside>
+    </div>
+</body>
+</html>
