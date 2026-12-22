@@ -8,7 +8,6 @@ const SITE_ASIDE = {
   "index.html": { home: true },
   "work.html": {
     related: [
-      { href: "/autonomous-improvement-opportunity-space.html", label: "Part II: The Expanding Opportunity Space" },
       { href: "/ratchetloop.html", label: "Ratchetloop" },
       { href: "/lean-optimizer.html", label: "Strategy Assayer" },
       { href: "/asset-factory.html", label: "Asset Factory" },
@@ -78,6 +77,7 @@ const SITE_ASIDE = {
   },
   "autonomous-improvement-rate.html": {
     related: [
+      { href: "/autonomous-improvement-opportunity-space.html", label: "Part II: The Expanding Opportunity Space" },
       { href: "/writing.html", label: "Field Notes" },
       {
         href: "/autonomous-improvement-rate-technical.html",
