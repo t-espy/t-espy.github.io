@@ -21,15 +21,15 @@
             <p><a class="contact-link" href="autonomous-improvement-rate.html">← Read the original Autonomous Improvement Rate article</a></p>
 
             <p>
-                I've been thinking about a limitation of my original model. It describes how quickly a system improves once it has an objective and a feedback loop. But what happens when the cost of investigation falls far enough that we start pursuing questions we would never have considered worth investigating?
+                My original Autonomous Improvement Rate model describes how quickly a system can improve once it has an objective and a feedback loop. But it leaves a larger question unanswered: what happens when investigation becomes cheap enough that we can pursue questions we would never have considered worth asking?
             </p>
             <p>
-                The distinction matters. Completing the same work faster is valuable. Making entirely new work feasible may be much more valuable.
+                Completing the same work faster is valuable. Making entirely new work feasible may be much more valuable. And if more people can undertake that work, share what they learn and build on one another's discoveries, the effects could compound across an entire research community.
             </p>
 
             <h2>From faster answers to more questions</h2>
             <p>
-                The original model proposed three factors that control the rate of improvement of an individual system:
+                The original model identified three factors that determine the rate of improvement of an individual system:
             </p>
             <div class="project equation-card">
                 <div class="equation" role="math" aria-label="R sub A is approximately E sub t times I sub E times eta sub L">
@@ -38,132 +38,144 @@
                 <p class="equation-caption"><strong>Iteration throughput × useful information per iteration × learning efficiency</strong></p>
             </div>
             <p>
-                A December 2026 study from Google, Google DeepMind and MIT FutureTech reported that roughly two-thirds of surveyed scientists using AI said they could now pursue research questions they previously considered impractical or impossible. That is a self-reported finding, not a measurement of additional discoveries, but it is the part of the study I find most interesting.
+                A <a class="contact-link" href="#ref-ai-science">December 2026 study</a> from Google, Google DeepMind and MIT FutureTech reported that roughly two-thirds of surveyed scientists using AI said they could now pursue research questions they previously considered impractical or impossible. This is self-reported evidence, not a count of new discoveries, but it is the part of the study I find most interesting.
             </p>
             <p>
-                Imagine a researcher with twenty interesting hypotheses and four working weeks available for preliminary investigation. If each investigation takes two weeks, only two hypotheses get a serious look. If it takes one day, all twenty can be explored. This is an illustrative calculation, not a general estimate of AI productivity. The point is that the economics of exploration have changed.
+                Imagine a researcher with twenty interesting hypotheses and four working weeks available for preliminary investigation. At two weeks per investigation, only two hypotheses get a serious look. At one day each, all twenty can be explored. This is an illustrative calculation, not a general estimate of AI productivity. The point is that the economics of exploration have changed.
             </p>
             <p>
                 <strong>The economic value of answering known questions faster may ultimately be dwarfed by the value of answering questions that previously would never have been asked.</strong>
             </p>
 
-            <h2>The opportunity space is expanding</h2>
+            <h2>The expanding opportunity space</h2>
             <p>
-                By opportunity space I mean the set of problems and experiments that an investigator can realistically pursue given available time, expertise, money, compute, data, equipment and access to verification. It is a practical frontier, not the set of all conceivable questions.
+                By opportunity space I mean the set of problems and experiments an investigator can realistically pursue within the available time, expertise, money, compute, data, equipment and means of verification. It is a practical frontier, not the set of all conceivable questions.
             </p>
             <p>
-                AI changes that frontier in several ways:
+                AI can expand that frontier in several ways:
             </p>
             <ul>
-                <li>Questions that were too expensive to explore become affordable.</li>
+                <li>Investigations that were too expensive become affordable.</li>
                 <li>Researchers can venture into adjacent disciplines with less initial investment in acquiring expertise.</li>
                 <li>Independent investigators and small teams can undertake projects previously requiring larger organizations.</li>
-                <li>New results and reusable tools reveal further questions that were not apparent when the work began.</li>
+                <li>New results and reusable tools reveal questions that were not apparent when the work began.</li>
             </ul>
             <p>
-                Cost is only one consideration. A question still needs to be worth asking, and the results need to be verifiable. But the cost of a preliminary investigation can fall enough that curiosity, rather than the need to justify a large upfront investment, drives more of the search.
+                I've seen a modest version of this in my own work. Investigating automated animation led me into video generation, synthetic speech, numerical optimization and automated quality control. Those same capabilities proved useful for automating real estate marketing and producing hyperlocal information. That was not the original objective. It emerged from the investigation.
             </p>
             <p>
-                I've seen a modest version of this in my own work. Investigating automated animation led me into video generation, synthetic speech, numerical optimization and automated quality control. Those same tools turned out to be useful for automating real estate marketing and producing hyperlocal information. The latter was not the original objective. It emerged from the work.
+                This is not limited to software. In a <a class="contact-link" href="#ref-van-der-schaar">December 2026 Nature commentary</a>, Mihaela van der Schaar describes a related vision for biology: AI helping scientists discover neglected questions, connect evidence across disciplines and change the direction of investigations as new evidence emerges. The value of exploration is not confined to the answers we obtain; it also includes the new directions those answers reveal.
             </p>
 
-            <h2>From one improving system to many</h2>
+            <h2>From individual improvement to aggregate improvement</h2>
             <p>
-                The original equation concerned a single loop. At the level of a research portfolio or a population of investigators, a second effect appears: more people and autonomous systems can run useful loops.
+                At the level of a research portfolio or a population of investigators, another factor comes into play. AI can increase not only the productivity of each investigative loop, but also the number of people and autonomous systems capable of running such loops.
             </p>
             <div class="project">
                 <h3 style="text-align:center;" role="math" aria-label="Aggregate improvement rate is approximately the sum from i equals one to N of w sub i times E sub t i times I sub E i times eta sub L i">R<sub>aggregate</sub> ≈ ∑<sub>i=1</sub><sup>N</sup> w<sub>i</sub> E<sub>t,i</sub> I<sub>E,i</sub> η<sub>L,i</sub></h3>
                 <p style="text-align:center;">A first-order model of improvement across a portfolio of investigative systems</p>
             </div>
             <p>
-                Here N is the number of active investigative loops, not simply the number of agents launched. The weights w<sub>i</sub> express each loop's contribution to a common, declared measure of value or performance.
+                Here N is the number of active investigative loops, not simply the number of agents launched. The weights w<sub>i</sub> express their contributions to a common, declared measure of value or performance.
             </p>
             <p>
-                Adding rates only makes sense when their units are comparable, their contributions are not double-counted, and the chosen objective is meaningful. There is no obvious universal unit in which to add a better software build, a new mathematical theorem and a medical discovery. At the civilization level the equation is a conceptual decomposition, not a directly measurable scalar or an economic forecast.
+                Suppose the number of equally productive investigators doubles, iteration throughput increases fivefold, and both information yield and learning efficiency double. Under the simple model, aggregate improvement would increase fortyfold. That is a hypothetical sensitivity example, assuming independent gains, comparable contributions, no double-counting and no new resource constraints.
             </p>
             <p>
-                For a portfolio whose contributions can be compared, a doubling of the number of equally productive investigators, combined with a fivefold increase in throughput and a doubling of both information yield and learning efficiency, would imply a fortyfold increase in the simple model. That is a hypothetical sensitivity example. It assumes independent gains, equal baseline productivity, no duplication and no new resource constraints.
+                There is no obvious universal unit in which to add a better software build, a mathematical theorem and a medical discovery. At the civilization level, the equation is a way of reasoning about the sources of improvement, not a directly measurable scalar or an economic forecast.
             </p>
 
             <h2>The loops interact</h2>
             <p>
-                Investigators are not independent. A useful result from one loop can become the tool, evidence or starting point for another. Better AI can help design better robots; better robots can run more physical experiments; materials and process discoveries can improve computing infrastructure; better computing can support further research.
+                Investigators do not work independently of one another. A result from one loop can become a tool, a piece of evidence or the starting point for another. Better AI can help design better robots; better robots can run more physical experiments; advances in materials and manufacturing can improve computing infrastructure; better computing can support further research.
             </p>
             <p style="text-align:center;"><strong>new capabilities → new feasible questions → new investigations → new capabilities</strong></p>
             <p>
-                This is distinct from a system improving itself. It is a network of systems improving one another and opening new areas of inquiry. It does not require any one system to become generally intelligent enough to solve every problem.
+                This extends the feedback loop in my original model. Rather than requiring any one system to improve itself indefinitely, it describes a network of systems improving one another and opening new areas of inquiry. The simple aggregate equation does not explicitly model those interactions; their benefits may emerge over time as improved tools and shared knowledge change the productivity and reach of other loops. Positive feedback is a mechanism, not a guarantee of indefinitely accelerating progress.
             </p>
             <p>
-                Interactions can also reduce the aggregate rate. Parallel teams may repeat the same work, compete for scarce computing or laboratory capacity, or propagate the same erroneous assumptions. Independent replication can be valuable, but duplicated activity is not automatically additional progress. A failure to measure the difference between genuine new evidence and repeated output can make a seemingly faster network less productive.
+                The same interactions can work against progress. Investigators may pursue overlapping questions, compete for scarce resources or reinforce one another's mistaken assumptions. Whether the network produces useful feedback depends on the breadth of its investigations, the exchange of knowledge and the quality of its evidence.
             </p>
 
-            <h2>A larger opportunity space does not guarantee broader exploration</h2>
+            <h2>The evidence is not uniformly encouraging</h2>
             <p>
-                There is already evidence of a tension between the individual and collective effects of AI. Writing in <em>Nature</em> in December 2026, Mihaela van der Schaar argues that AI could enable scientists to explore previously inaccessible questions, connect findings across disciplines and revise their research agendas as evidence emerges. That is close to the opportunity-space hypothesis proposed here. But another study published in <em>Nature</em> in January 2026 suggests that the collective effect of AI use so far may be moving in a different direction.
-            </p>
-            <p>
-                Hao, Xu, Li and Evans analyzed 41.3 million papers across six natural-science disciplines. Compared with scientists doing conventional research, those conducting AI-augmented research had 3.02 times the publication output and 4.84 times the citations. At the collective level, however, the study reported two particularly troubling associations:
+                The distinction between individual and collective improvement is already visible in the scientific literature. A <a class="contact-link" href="#ref-hao">January 2026 Nature study</a> by Hao, Xu, Li and Evans analyzed 41.3 million papers from 1980 to 2025 across six natural-science disciplines. Scientists conducting AI-augmented research published 3.02 times as many papers annually and received 4.84 times as many citations as their non-adopting counterparts. At the collective level, however, the researchers reported two troubling associations:
             </p>
             <ul>
-                <li><strong>4.63% narrower collective research coverage</strong> — measured by the median extent of topics in a high-dimensional representation of the scientific literature.</li>
-                <li><strong>22% less follow-on scientific engagement</strong> — measured by how frequently papers citing a common original study also cite one another, relative to the possible citation links.</li>
+                <li><strong>4.63% narrower collective research coverage</strong>, as measured by topical extent in a high-dimensional representation of the literature.</li>
+                <li><strong>22% lower follow-on engagement</strong>, meaning a lower density of citation links among papers that build on a common foundational paper.</li>
             </ul>
             <p>
-                I find the second result especially concerning. It does not mean that scientists held 22% fewer conversations or collaborations; it is a citation-based measure of how subsequent research connects. Nor does this observational study establish that AI caused either reduction, and its findings should not be extrapolated automatically to today's agentic systems. Nevertheless, if faster individual investigations increasingly proceed in isolation, the network of mutually reinforcing learning loops described above may be weakened. Researchers could converge on the same well-documented problems while overlooking one another's findings and duplicating work.
+                I find the second result particularly concerning because the feedback between research loops is central to the aggregate model. But the distinction between what the study measures and what we might infer from it is important. The 22% result is not a count of conversations, collaborations or even total citations. It is a normalized measure of connections within a group of related papers. More papers and more citations can coexist with lower citation density because the number of possible connections grows roughly with the square of the number of papers.
             </p>
             <p>
-                <strong>The feasible opportunity space can expand while the portion of it that we actually explore contracts.</strong> Cheaper investigation is an enabling condition, not a guarantee of greater diversity or cooperation. Concentrated research can be useful for replication and refining important findings; it becomes a liability if it crowds out alternative questions and reduces the exchange of ideas.
+                Nor does the study establish that AI caused the decline or that AI tools produce shorter bibliographies. It spans traditional machine learning, deep learning and generative AI, identifying papers that use AI methods rather than isolating the effect of modern agents on literature discovery and citation practices. Its results should not be treated as a direct estimate of the effects of today's research agents.
             </p>
             <p>
-                Related work reinforces both sides of this argument. Agrawal, McHale and Oettl model AI as a means of prioritizing search through possible combinations of knowledge, but identify testing capacity as a constraint. Matt Clancy examines how automation might accelerate invention while recognizing the limits imposed by physical experiments, data availability and other bottlenecks. So and Long argue that the abundance of AI-generated material makes dependable signals of quality increasingly scarce.
+                The authors identify a tendency for AI-assisted research to concentrate in areas with abundant data. This is a plausible mechanism for narrowing collective attention even as individual investigators become more productive. Concentration can be beneficial for replication and refinement, but it may also leave less familiar questions unexplored.
             </p>
             <p>
-                For the aggregate improvement model, this means we should not assume that more active investigators or faster iterations automatically produce stronger cross-loop effects. We also need to measure the diversity of questions pursued, the extent to which investigators build on one another's results, and the amount of unproductive overlap. Independent human curiosity, deliberate exploration of neglected questions, and mechanisms for sharing, challenging and integrating findings may become more important as the cost of execution falls.
+                <strong>The feasible opportunity space can expand while the portion of it that humanity actually explores contracts.</strong>
+            </p>
+
+            <h2>AI can also strengthen the connections</h2>
+            <p>
+                There is a competing mechanism worth investigating. Modern research agents can reduce the cost of finding related work, following citations across disciplines, identifying competing explanations and incorporating new evidence. Used deliberately, they could make the network of investigations more connected rather than less.
+            </p>
+            <p>
+                The development of this article is a small example. After formulating the argument, I used AI to investigate related research. That search turned up evidence that challenged my hypothesis. I revised the article, examined the underlying methodology and reconsidered what the engagement measure actually tells us. The process reduced the cost of engaging with other researchers' findings. It did not remove the need to question sources, distinguish evidence from interpretation or exercise judgment.
+            </p>
+            <p>
+                One example cannot establish a population-wide effect. But it suggests a distinction worth testing: using AI to execute established research tasks may have different consequences from using agents specifically to discover and evaluate the work of others. The outcome could depend on how the tools are directed and what incentives guide their users.
+            </p>
+
+            <h2>Abundance increases noise as well as discovery</h2>
+            <p>
+                The same reduction in the cost of experimentation also makes superficial analysis, poorly conceived experiments and low-value content inexpensive to produce. A larger opportunity space is not necessarily a more valuable one.
+            </p>
+            <p>
+                <a class="contact-link" href="#ref-agrawal">Agrawal, McHale and Oettl</a> model AI-assisted innovation as a process of prioritizing promising possibilities, with testing capacity a complementary constraint. <a class="contact-link" href="#ref-clancy">Matt Clancy's work</a> on automation and innovation similarly emphasizes physical experiments, data availability and other remaining bottlenecks. In a different context, <a class="contact-link" href="#ref-so-long">So and Long</a> examine how abundant AI-generated content can undermine familiar signals of credibility and quality.
+            </p>
+            <p>
+                These perspectives all suggest a shift in what is scarce. As producing candidate ideas, experiments and artifacts becomes cheaper, the relative importance of selecting worthwhile questions, validating results, and integrating useful findings increases. Objective evaluation and independent replication need to keep pace with production. Otherwise, we risk generating noise faster than we can extract knowledge from it.
             </p>
 
             <h2>What would make this testable?</h2>
+            <p>
+                If the opportunity-space and aggregate-improvement hypotheses are useful, we should be able to distinguish their effects from increases in activity alone:
+            </p>
             <ul>
-                <li><strong>Opportunity expansion:</strong> count worthwhile questions attempted that would have been deferred under prior resource constraints; document the baseline and track how many produce credible outcomes.</li>
+                <li><strong>Opportunity expansion:</strong> count worthwhile questions investigated that would have been deferred under prior resource constraints; track which generate credible outcomes.</li>
                 <li><strong>Individual improvement:</strong> measure verified progress per unit of time and scarce resources, as in the original model.</li>
-                <li><strong>Aggregate improvement:</strong> measure distinct, independently validated contributions to a shared objective across multiple loops, not the sum of generated artifacts.</li>
-                <li><strong>Cross-loop effects:</strong> trace which results or tools are reused and whether they measurably improve subsequent work.</li>
-                <li><strong>Exploration and engagement:</strong> track the breadth and distribution of topics actually investigated, follow-on engagement and reuse across teams, and unnecessary duplication, alongside the growth of the feasible opportunity space.</li>
+                <li><strong>Aggregate improvement:</strong> measure distinct, independently validated contributions to a shared objective, rather than counting generated artifacts.</li>
+                <li><strong>Exploration diversity:</strong> track the breadth and distribution of questions actually pursued, identifying neglected areas and unnecessary duplication.</li>
+                <li><strong>Cross-loop engagement:</strong> track follow-on citations, reuse of tools and results, and whether sharing measurably improves subsequent work. Compare citation counts and density while accounting for publication timing and network size.</li>
+                <li><strong>Evaluation capacity:</strong> track the cost and time required to verify findings, along with the accumulation of unverified or rejected work.</li>
             </ul>
             <p>
-                More questions, faster experiments and more generated artifacts are not evidence of greater discovery unless the evidence survives verification. Laboratory throughput, human attention, independent replication, financing and the difficulty of deploying discoveries in the physical world may still dominate the outcome. Positive feedback is a mechanism, not proof of perpetual acceleration.
-            </p>
-
-            <h2>A corollary: abundance increases noise as well as discovery</h2>
-            <p>
-                The same reduction in the cost of experimentation that makes previously impractical research questions worth pursuing also makes poorly conceived experiments, superficial analysis, and low-value content inexpensive to produce.
-            </p>
-            <p>
-                An increase in aggregate investigative activity does not guarantee a proportional increase in useful knowledge. Verification, replication, originality, and relevance become increasingly important as the volume of output grows.
-            </p>
-            <p>
-                This suggests a shift in the limiting factors of discovery. As implementation and experimentation become less expensive, greater relative value may accrue to the ability to identify worthwhile questions, distinguish genuine discoveries from noise, and integrate validated findings into existing knowledge.
-            </p>
-            <p>
-                <strong>AI expands the opportunity space for both discovery and noise.</strong> The rate at which society converts that expanded opportunity space into meaningful progress may depend as much on its capacity for evaluation as on its capacity for production.
+                A useful experiment would compare conventional research, research accelerated by task-specific AI, and agent-assisted research explicitly directed to seek competing evidence and connections across fields. Does each approach change the number of questions investigated, the diversity of those questions, and the rate at which validated knowledge accumulates?
             </p>
 
             <h2>Why this matters</h2>
             <p>
-                The most interesting possibility is not simply that the same scientists and engineers will do their existing jobs faster. It is that many more people will be able to follow their curiosity, and that those investigations can be connected through increasingly capable, reusable tools.
+                I remain optimistic about the possibility of more people following their curiosity and connecting their investigations through increasingly capable, reusable tools. But the evidence suggests that acceleration alone is not enough. We need to preserve independent inquiry, deliberately explore neglected questions, share what we learn and maintain reliable feedback from reality.
             </p>
             <p>
-                I don't know how large the resulting acceleration will be. But I think the distinction between faster work and an expanding opportunity space is essential to understanding what is happening.
+                <strong>AI expands the opportunity space for both discovery and noise.</strong> The rate at which we convert that opportunity into meaningful progress may depend as much on our capacity for evaluation and collective learning as on our capacity for production.
+            </p>
+            <p>
+                I don't know how large the resulting acceleration will be. What interests me most is not just how much more work we might do, but what we might discover that otherwise would never have been investigated.
             </p>
 
             <h2>References and related notes</h2>
             <ul>
-                <li><a class="contact-link" href="https://ai.google/static/documents/AIinScience2.0.pdf">AI in Science: Early Insights, v2</a> — Google, Google DeepMind and MIT FutureTech, December 2026. The survey motivates the opportunity-space hypothesis; it does not establish a causal discovery-rate multiplier.</li>
+                <li id="ref-ai-science"><a class="contact-link" href="https://ai.google/static/documents/AIinScience2.0.pdf">AI in Science: Early Insights, v2</a> — Google, Google DeepMind and MIT FutureTech, December 2026. The survey motivates the opportunity-space hypothesis; it does not establish a causal discovery-rate multiplier.</li>
                 <li><a class="contact-link" href="https://doi.org/10.1039/D5MH01984B">Lee et al., Toward self-driving laboratory 2.0 for chemistry and materials discovery</a> — Materials Horizons, 2026. Related work on experimental throughput, information gain, and scientific learning.</li>
-                <li><a class="contact-link" href="https://doi.org/10.1038/d41586-026-04040-9">Van der Schaar, How I’m using AI to help biologists reinvent discovery</a> — Nature, December 2026. A related vision of open-ended, cross-disciplinary scientific inquiry.</li>
-                <li><a class="contact-link" href="https://doi.org/10.1038/s41586-025-09922-y">Hao et al., Artificial intelligence tools expand scientists’ impact but contract science’s focus</a> — Nature, January 2026. Empirical evidence of narrower topical coverage and reduced follow-on engagement; see Fig. 4 and Methods for the engagement metric.</li>
-                <li><a class="contact-link" href="https://www.nber.org/papers/w31558">Agrawal, McHale and Oettl, Artificial Intelligence and Scientific Discovery: A Model of Prioritized Search</a> — NBER, 2023; published in Research Policy, 2024.</li>
-                <li><a class="contact-link" href="https://www.newthingsunderthesun.com/pub/lev2ywjv/release/1">Clancy, Automation and Innovation</a> — December 2026. Economic models of automation, invention and remaining constraints.</li>
-                <li><a class="contact-link" href="https://doi.org/10.1177/20539517261506941">So and Long, The social and cultural life of artificial intelligence (AI) slop: A research framework</a> — Big Data &amp; Society, November 2026. The scarcity of reliable evaluation signals amid abundant generated content.</li>
+                <li id="ref-van-der-schaar"><a class="contact-link" href="https://doi.org/10.1038/d41586-026-04040-9">Van der Schaar, How I’m using AI to help biologists reinvent discovery</a> — Nature, December 2026. A related vision of open-ended, cross-disciplinary scientific inquiry.</li>
+                <li id="ref-hao"><a class="contact-link" href="https://doi.org/10.1038/s41586-025-09922-y">Hao et al., Artificial intelligence tools expand scientists’ impact but contract science’s focus</a> — Nature, January 2026. Empirical evidence of narrower topical coverage and reduced follow-on engagement; see Fig. 4 and Methods for the engagement metric.</li>
+                <li id="ref-agrawal"><a class="contact-link" href="https://www.nber.org/papers/w31558">Agrawal, McHale and Oettl, Artificial Intelligence and Scientific Discovery: A Model of Prioritized Search</a> — NBER, 2023; published in Research Policy, 2024.</li>
+                <li id="ref-clancy"><a class="contact-link" href="https://www.newthingsunderthesun.com/pub/lev2ywjv/release/1">Clancy, Automation and Innovation</a> — December 2026. Economic models of automation, invention and remaining constraints.</li>
+                <li id="ref-so-long"><a class="contact-link" href="https://doi.org/10.1177/20539517261506941">So and Long, The social and cultural life of artificial intelligence (AI) slop: A research framework</a> — Big Data &amp; Society, November 2026. The scarcity of reliable evaluation signals amid abundant generated content.</li>
                 <li><a class="contact-link" href="autonomous-improvement-rate-technical.html">Autonomous Improvement Rate — Technical Notes</a> — dimensional interpretation, feedback fidelity, interactions and falsifiable predictions.</li>
             </ul>
             <p class="repo-note">Todd Espy · December 22, 2026 · Follow-on to the August 2026 formulation</p>
