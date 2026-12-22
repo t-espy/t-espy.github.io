@@ -170,7 +170,7 @@ a:focus-visible {
 }
 
 .banner {
-    background: #0b151b url('./images/engineered-intelligence.webp') no-repeat center center;
+    background: #0b151b url('./images/research-workstation.webp') no-repeat center center;
     background-size: cover;
     padding: 4rem 1rem;
     border-radius: 12px;
@@ -434,11 +434,10 @@ table th {
 
     .banner {
         /* Keep the artwork visible at the edges of tall, narrow banners. */
-        background-image: linear-gradient(to bottom, transparent, #0b151b 4rem, #0b151b calc(100% - 4rem), transparent),
-            url('./images/engineered-intelligence.webp'),
-            url('./images/engineered-intelligence.webp');
-        background-size: 100% 100%, 100% auto, 100% auto;
-        background-position: center, top center, bottom center;
+        background-image: linear-gradient(to bottom, transparent 0, #0b151b 8rem),
+            url('./images/research-workstation.webp');
+        background-size: 100% 100%, 100% auto;
+        background-position: center, top center;
         background-repeat: no-repeat;
         padding: 2.8rem 0.8rem;
     }
