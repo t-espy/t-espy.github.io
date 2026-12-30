@@ -359,14 +359,55 @@
                 <h3>Real Estate Market Intelligence</h3>
                 <p>
                     A private web application that a working real estate agent uses every week. It loads regular
-                    MLS exports, now more than 100,000 listings across north Georgia, into one local database and
-                    turns them into the agent's working material: expired-listing prospect letters with printed
-                    envelopes, comparative market analyses, area trend reports, farm-area sheets, and buyer briefs.
-                    The weekly prospect mailing goes from a fresh MLS export to addressed letters and envelopes in
-                    one step, with a sample sent straight to the office printer for review.
+                    MLS exports, now more than 200,000 listings across north Georgia, together with county parcel
+                    and building records, into one local database. From that it produces listing and seller
+                    presentations, buyer searches, and weekly targeted direct mail.
+                </p>
+                <p>
+                    Each presentation estimates the likely sale price and the odds of selling within a given number
+                    of days, from a pricing model built from the sales data. It was back-tested on past sales: every
+                    test home was priced using only sales from before it, so the model never saw the answer. On
+                    those sales its typical miss is about 5%, and 77% of homes land within 10% of their sale price.
+                    A home with no MLS listing is priced from its adjusted comparable sales, and the app says plainly
+                    when there are too few to price it. The app also measures what a price cut does: for homes that
+                    cut 3 to 6% after 90 days on the market, the share under contract within 30 days rose from about
+                    9% to about 21%, measured against similar homes that held their price and corrected for which
+                    sellers choose to cut.
+                </p>
+                <p>
+                    The weekly mail goes to two groups: owners of recently expired or withdrawn listings, and
+                    homeowners most likely to sell. The likely-seller score is a gradient-boosted model over county
+                    and MLS history. It looks at years owned, the interest-rate era of the purchase, price change
+                    since purchase, past and failed listings, and the subdivision's own turnover. It is back-tested
+                    the same way, on a year it never trained on. In Forsyth County, the top 5% of homes it picked
+                    listed at about four times the rate of homes picked at random (18% against 4.3%).
                 </p>
                 <p class="repo-note">
                     Private application; MLS and client data are not publicly exposed.
+                </p>
+            </div>
+
+            <div class="project">
+                <h3><a class="contact-link" href="animation-lab.html">Automated listing and market reels</a></h3>
+                <p>
+                    Short vertical videos produced end to end from data with no hand editing, narrated in the
+                    agent's own voice, from a voice model trained and run on local hardware for better security and
+                    cost containment. Listing reels are built from a listing's photos and facts. Monthly market
+                    reels are built from that month's MLS data: every spoken claim comes from a measured figure and
+                    a fixed set of approved sentences. For example, the median sale price is shown beside price per
+                    square foot and home size, so a shift in which homes sold isn't mistaken for a price change.
+                    Informational reels cover local topics such as road construction, building permits and
+                    property-tax rules, pulled from local government and news sources.
+                </p>
+                <p>
+                    The speech and production pipeline comes from Animation Lab. Each spoken line is recorded several
+                    times and scored for exact wording and pace. The finished reel is transcribed and checked against
+                    its script, and only the lines that changed are rebuilt. The agent reviews and approves each reel
+                    from a phone, and picking a different take of a line rebuilds the reel automatically.
+                </p>
+                <p class="repo-note">
+                    Private application; the underlying pipeline is described in the
+                    <a class="contact-link" href="animation-lab.html">Animation Lab case study</a>.
                 </p>
             </div>
 
